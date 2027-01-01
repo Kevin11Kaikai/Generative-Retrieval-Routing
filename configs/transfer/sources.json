@@ -1,0 +1,40 @@
+{
+  "review_url": "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/",
+  "rating_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFilesSmall/",
+  "sources": {
+    "toys": {
+      "name": "Toys_and_Games",
+      "n": 167597,
+      "rating_files": [
+        "Toys_and_Games.csv"
+      ]
+    },
+    "sports": {
+      "name": "Sports_and_Outdoors",
+      "n": 296337,
+      "rating_files": [
+        "Sports_and_Outdoors.csv"
+      ]
+    },
+    "beauty": {
+      "name": "Beauty",
+      "n": 198502,
+      "rating_files": [
+        "All_Beauty.csv",
+        "Luxury_Beauty.csv"
+      ]
+    }
+  },
+  "sha256": {
+    "reviews_Toys_and_Games_5.json.gz": "f9f0cc56ad6b5de15a1b0dd1c07fcfc9e7367efc73481f5d94d8065f91149286",
+    "reviews_Sports_and_Outdoors_5.json.gz": "8130a2206c3062db1b4b9d4353efc303b0ebd13f48372559fee26c47a1d7fe51",
+    "meta_Toys_and_Games.json.gz": "beffb81f3632050b28d8b0acb1ee27f0ddc2142e9a6abba293357a5312f5e876",
+    "meta_Sports_and_Outdoors.json.gz": "677108a0fe0f47cce08885a348879a5a89dd69e75fbc5d66410ae436750df086",
+    "reviews_Beauty_5.json.gz": "e5925ec99023f1dc9c7d3dff7ef34cfeacd40d1b981b5525e1e4ba9c8abc18fe",
+    "meta_Beauty.json.gz": "c7977dc0e0ead14ac7df8c1c6de74da00e4bebfad87a0f0c5763d4c5bc9b53a0",
+    "Toys_and_Games.csv": "cfdf96d55b3d923c913f3b139e7fabdc20360989db38527ef5947982aa246d45",
+    "Sports_and_Outdoors.csv": "da8d746f1602d5ff01d4056c8f55b228996a30d40069b658d71388b0bf3df5d6",
+    "All_Beauty.csv": "b3d9260771f9fe489a61180b9ff407e15e10f481a287848f69bc4709b669246f",
+    "Luxury_Beauty.csv": "5e1ab08a0147412d6a15ab4b8259df7fbc1fe09c747ba5c46486081ee4d68d24"
+  }
+}

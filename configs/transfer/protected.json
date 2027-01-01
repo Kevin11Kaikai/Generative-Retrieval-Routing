@@ -1,0 +1,9 @@
+{
+  "name": "Fixed-position protection for items outside the expert catalog",
+  "motivation": "Observation after the initial three-category study: replacing the graph and expanding the inventory made the old router worse than the updated graph. A decomposition on those two original temporal test windows showed gains on old targets and losses on newly addressable ones. An expert with no ID for a graph item can only leave its rank unchanged or demote it in the nonnegative weighted RRF used here.",
+  "algorithm": "Keep graph top-10 items lacking an expert token at exactly their original ranks. Fill only other slots in weighted RRF order among expert-catalog items, retaining the actual graph top-20 ranks in the RRF calculation. Do not read target metadata at decision time. Same generator, old fusion settings per seed and existing call masks. This also freezes any currently inaccessible item outside graph top-10 as a miss.",
+  "timing": "Post hoc explanation on Toys/Sports with Beauty diagnostic. Chosen before any Video Games final or 2014 test results. The fourth-domain primary estimand and retraining comparison remain unchanged. Exploratory follow-up, no tuning of calls, weights or features.",
+  "prospective": "On Video Games 2018 Jan-Sep, measure protected vs original fusion with the same half-budget retrained TIGER router, and compare both to expanded graph alone, plus SASRec as secondary. Fixed-position treatment can hurt expert-catalog targets through competition for the remaining ranks. No aggregate gain assumed.",
+  "bootstrap": "5,000 paired reviewer draws conditional on frozen allocations. Same shared-reviewer analysis for the original categories. Report signed components on the overall request denominator. Additional contrasts not adjusted for multiplicity.",
+  "seed": 87731
+}

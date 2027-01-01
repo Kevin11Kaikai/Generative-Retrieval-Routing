@@ -1,0 +1,9 @@
+{
+  "purpose": "Pre-outcome secondary simulation of a strict rolling half budget without a score look-ahead. No new model fitting.",
+  "population": "Same primary Toys and Sports cohort, same training and calibration choices and review-day order. No timestamps within a day. Score ties reuse the independent 2016 rule variates. Preserve arrival within the observable calendar, not file order.",
+  "policy": "Start with a free choice. At odd arrivals use the frozen 2016 rule. At even arrivals use the single remaining action in the pair. Every two successive arrivals aligned to that start incur exactly one expert computation; the prefix error relative to 0.5 is bounded by half a call. No buffering, no future labels, no known end-of-window, no feature of the next request. All current cohorts have even counts.",
+  "permutations": 32,
+  "seed": 60007,
+  "estimand": "A single representative order and a separate average across random within-day permutations. Unit is a reviewer conditional on policy, time order draws and fixed weights. Do not treat 32 permutations as users. Matched rate q=0.5. Compare learned vs uniform, margin and year-wide priority. Not genuine online exposure data.",
+  "sensitivity": "Use identical within-day random permutations for margin and learned. Do not select an order based on utility. Sensitivity only; no change to the preregistered local primary contrast."
+}

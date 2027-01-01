@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "seed": 7668,
+  "description": "Retrospective follow-up after standalone test numbers were known. Test targets never enter a selector. Freeze both protocols before evaluating either.",
+  "catalog": "All mapped items, no negatives or seen removal. TIGER top 20 beam 30. Compare original ItemKNN, adjusted item co-occurrence and fused top 10 on identical requests.",
+  "history": 5,
+  "neighbors": 100,
+  "graph_candidates": [
+    {
+      "exponent": 0.5,
+      "decay": 1
+    },
+    {
+      "exponent": 0.35,
+      "decay": 0.75
+    },
+    {
+      "exponent": 0.25,
+      "decay": 1
+    },
+    {
+      "exponent": 0.15,
+      "decay": 0.65
+    }
+  ],
+  "weights": [
+    0.25,
+    0.4,
+    0.5,
+    0.6,
+    0.75
+  ],
+  "offsets": [
+    1,
+    10,
+    60
+  ],
+  "validation_selection": "Pick graph by validation NDCG@10, then weighted reciprocal rank fusion by validation NDCG@10. Ties use Recall@10 then first listed. Select a cascade using graph-only margin or top score, escalating the lowest validation quantile to fusion at most 50% on validation. Test invocation may differ.",
+  "budget_quantiles": [
+    0.25,
+    0.4,
+    0.5
+  ],
+  "bootstrap_draws": 2000,
+  "primary": "upstream fusion vs TIGER, Recall@10 and NDCG@10. Global time replication, cascade, other contrasts and strata are exploratory. All intervals condition on trained weights."
+}

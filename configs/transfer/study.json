@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "created_utc": "2026-12-28",
+  "categories": [
+    "toys",
+    "sports",
+    "beauty"
+  ],
+  "seeds": [
+    2025,
+    2026,
+    2027
+  ],
+  "tokenizer_seed": 2024,
+  "history": 20,
+  "top": 20,
+  "ks": [
+    5,
+    10
+  ],
+  "beam": 30,
+  "checkpoint_users": 4096,
+  "checkpoint_users_seed": 2025,
+  "epochs": 150,
+  "eval_every": 5,
+  "save_epochs": [
+    25,
+    75,
+    150
+  ],
+  "tiger": {
+    "batch": 256,
+    "lr": 0.0001
+  },
+  "sasrec": {
+    "batch": 512,
+    "lr": 0.001,
+    "width": 128,
+    "heads": 2,
+    "blocks": 2,
+    "norm_first": true,
+    "dropout": [
+      0.2,
+      0.5
+    ],
+    "train_loss": "full-catalog cross-entropy on every training prefix",
+    "validation_patience": 10,
+    "min_epochs": 75
+  },
+  "preparation": "2014 5-core per domain. All training prefixes except last two. Compare on one test event per user, hold-out penultimate for validation. Stable source order ties; also report strict target boundary. Cross-user time mixing possible. No subsampling or seen filtering in recommendation ranking. Same catalog for all methods.",
+  "checkpoints": "Higher validation NDCG@10, then Recall@10, then earlier. Same 4096 validation users for both neural families. Remaining validation users tune item graph and weighted RRF. SASRec dropout on checkpoint split. TIGER fixed 150 epochs with 25/75/150 ablation at constant architecture, training data, learning rate and seed. Report best validation checkpoint separately. No test metric used for selection.",
+  "graph_exponent": [
+    0.5,
+    0.15
+  ],
+  "graph_decay": [
+    1,
+    0.65
+  ],
+  "graph_history": 5,
+  "neighbors": 100,
+  "fusion_weight": [
+    0.25,
+    0.4,
+    0.5,
+    0.6,
+    0.75
+  ],
+  "offset": [
+    1,
+    10,
+    60
+  ],
+  "temporal": "Born after 2014-07. Separate 2018-release ratings histories per category (Beauty union of All and Luxury, treated as a taxonomy-shift sensitivity). Frozen 2014 models/catalog. No cross-release user join. One first eligible event per user per window, prior in-catalog history strictly earlier than target day. Do not skip OOV targets. Chronological gate-fit and gate-validation periods precede evaluation. No retraining between evaluation windows.",
+  "windows": {
+    "learn": [
+      "2014-08-01",
+      "2016-01-01"
+    ],
+    "calibrate": [
+      "2016-01-01",
+      "2017-01-01"
+    ],
+    "future": [
+      "2017-01-01",
+      "2018-01-01"
+    ],
+    "late": [
+      "2018-01-01",
+      "2018-10-01"
+    ]
+  },
+  "primary": "2017 future, Toys and Sports equally weighted across domains and seeds. Learned vs expected random NDCG@10 difference at exactly floor(N/2) calls by score priority among all eligible requests incl. OOV. Cluster rows across seeds, not 3x users. Evaluate each domain and later window separately. Secondary Recall, margin, graph, SASRec, TIGER, fusion, budget sweep, Beauty sensitivity. Compare using fixed 2016 thresholds as deployable policies too.",
+  "budgets": [
+    0.1,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "main_budget": 0.5,
+  "bootstrap_seed": 90511,
+  "bootstrap_draws": 5000,
+  "router_seed": 614,
+  "early_audit": "The earlier Beauty benchmark was seen in previous studies; all Beauty 2014 results are retrospective. The new 2017+ windows are sealed until configuration and validation choices have been recorded."
+}

@@ -1,0 +1,33 @@
+{
+  "in_dim": 768,
+  "num_emb_list": [
+    256,
+    256,
+    256
+  ],
+  "e_dim": 32,
+  "layers": [
+    512,
+    256,
+    128,
+    64
+  ],
+  "sk_epsilons": [
+    0,
+    0,
+    0.003
+  ],
+  "sk_iters": 50,
+  "kmeans_init": true,
+  "kmeans_iters": 100,
+  "quant_loss_weight": 1,
+  "beta": 0.25,
+  "epochs": 1000,
+  "warmstart": true,
+  "autoencoder_warmup_epochs": 100,
+  "seed": 2024,
+  "selection": "minimum raw collision rate, reconstruction tie-break; item features only, no recommendation validation/test labels",
+  "maximum_collision_group": 4,
+  "final_vocab_size": 774,
+  "deviations": "1000 vs upstream3000 epochs default; floor10% learning rate; deterministic suffix instead of iterative Sinkhorn reassignments"
+}

@@ -1,0 +1,22 @@
+{
+  "gru": {
+    "commit": "bd8dac828a07e57b8644cc1aa32aba3bb13a7a1b",
+    "embedding_size": 128,
+    "hidden_size": 128,
+    "num_layers": 1,
+    "dropout_prob": [
+      0.2,
+      0.5
+    ],
+    "max_epochs": 100,
+    "min_epochs": 40,
+    "patience": 6,
+    "eval_every": 5,
+    "lr": 0.001,
+    "batch": 1024,
+    "loss": "Full-catalog CE, tied embedding, zero padding excluded from logits. Select by checkpoint pool NDCG@10, then Recall@10, then earlier."
+  },
+  "eligibility": "Supplementary cohort covers identical eligible requests and targets in Toys, Sports, Beauty. GRU4Rec uses all 3 seeds. No labels beyond 2014 used for retriever training or selection.",
+  "refresh": "Use 2018 ratings before 2017-01-01 only. Evaluate train-observed coverage for fixed target cohorts. Hold exact old input histories constant, update output items/collaborative counts on observed ASIN. Compare old and expanded output catalogs at fixed counts/normalization, plus simple fallback with all-prior popularity. Freeze through both test windows. Zero-fill when a row has no learned signal.",
+  "ablation": "Deterministic weighted graph with exponent x decay Cartesian grid against reciprocal-rank fusion with offset 10 and 0.5 weighting, equally interleaved top 20, tuned RRF. Fixed checkpoints on leave-two plus validation curves. Separately evaluate true cross-domain transport using the other category's gate fitted before 2016."
+}

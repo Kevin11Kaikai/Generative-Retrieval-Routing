@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "purpose": "Pre-outcome secondary checks. study.json and routing.json retain their original primary estimand.",
+  "policies": {
+    "daily": "Within each UTC day, pool eligible requests in the category then prioritize the highest predicted gain for floor(n_day/2). The random reference has the same number of calls on each day. Requires a day of buffering. Not a streaming policy.",
+    "positive": "Invoke when the estimated gain is strictly positive AND the frozen 2016 threshold policy calls. No quota enforcement and no later threshold tuning. Compare both realized calls and quality.",
+    "marginal_ties": "Integrate uniformly over ties at the global priority cutoff, holding the selected models fixed. Quantify sensitivity of learned-minus-random to the prespecified tie order.",
+    "temporal": "Report quarterly aggregates only. Same fixed weights, per-2016 streaming thresholds, realized rate. Do not retune after inspecting 2017.",
+    "calibration": "Report predicted and realized gains by priority decile, gain MSE versus a constant prior, counts of beneficial and harmful actions. A gain estimator is not a click probability."
+  },
+  "serving": "Serial batch-1 validation replay with genuine expert skipping, seed 2025 in each category. Sample 1024 histories without replacement by RNG seed 1729 per category. Rotate four modes over four rounds, warm each mode for 32 requests. Report local timing with a resident model and static full-length CUDA Graph, no queuing, remote lookups, external calls or cost simulation. Quantify consistency with batched prediction.",
+  "checks": "Report all comparison policies regardless of direction. Do not reuse outcomes to regenerate models or cutoffs. Unadjusted exploratory intervals outside the primary comparison.",
+  "generalization": "Sensitivity: report subgroup effects for 2018-release reviewers absent from all three gate training and calibration request cohorts, without changing the underlying allocation. Within each subgroup compare to same expected random call counts. This reviewer definition does not establish absence in 2014 or all historical ratings. Also show one-prior and multi-prior requests. Separately bootstrap whole UTC days jointly across Toys and Sports to check sensitivity to common day shocks. Valid only for days populated in both categories. Neither interval accounts for arbitrary time trends."
+}

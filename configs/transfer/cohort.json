@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "clock": "UTC review days. CSV order resolves same-day targets, but all same-day input events are excluded.",
+  "population": "Use only the 2018 release for time-window requests and histories. Use all earlier in-catalog events available in that release, including those before 2014-08. Predict the first event in each interval with at least one strictly earlier mapped event. A target outside the frozen 2014 item set consumes the slot and receives rank zero. One request per user per window. Ignore repeated identical user/product/day records. A later day for the same ASIN remains a separate event.",
+  "histories": "Strictly prior mapped history truncated to the most recent 20 items. Same user can return in later windows; no user feature. First mapped event eligibility is required. Report unseen and repeated-target sensitivity separately.",
+  "sample": "All qualifying requests. No negative sampling, seen-item removal, user subsampling, or target-aware cohort restriction in the primary analysis.",
+  "raw_2018": "Ratings-only CSV by category. User IDs are not assumed to match between releases. Beauty combines All Beauty then Luxury Beauty in that fixed order and is a sensitivity check only. Category membership and product identifiers are taken as supplied.",
+  "windows": "See study.json. No selection on the future or late window. Count-only design checks permitted.",
+  "estimation": "Cluster pairs by 2018 reviewer within and across Toys/Sports, with common resampling across training seeds. Conditional on fixed weights, labels, calibration and score-based allocation. Do not pool the two test windows."
+}

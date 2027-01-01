@@ -1,0 +1,21 @@
+{
+  "purpose": "Secondary convergence diagnostic only. Do not select a production retriever, fusion policy or test model with the additional epochs.",
+  "locked_after": "Observed the Toys seed-2025 validation curve up to epoch 125 only. Chosen before any held-out outcome. Not part of the original 150-epoch benchmark.",
+  "domains": [
+    "toys",
+    "sports",
+    "beauty"
+  ],
+  "seed": 2025,
+  "restore_epoch": 150,
+  "additional_epochs": 50,
+  "validation_every": 5,
+  "schedules": [
+    "constant",
+    "cosine"
+  ],
+  "start_lr": 0.0001,
+  "end_lr": 0.00001,
+  "design": "Restore the complete Adam state and RNG at epoch 150 for the first seed. Identical batch order, dropout RNG and validation subset per branch. Constant original LR or half cosine over the 50 additional epochs. Compare endpoints at 150 and 200, report validation-only curves. Do not include these weights in any held-out inference.",
+  "analysis": "A single-seed response to extra training and schedule change; no generalization or convergence guarantee."
+}

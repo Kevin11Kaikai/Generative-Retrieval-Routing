@@ -1,0 +1,111 @@
+{
+  "beauty": {
+    "upstream": {
+      "n": 22363,
+      "metrics": {
+        "tiger": {
+          "Recall@5": 0.036086392702231365,
+          "NDCG@5": 0.02413835541481045,
+          "Recall@10": 0.05746098466216518,
+          "NDCG@10": 0.030994651634096017
+        },
+        "graph": {
+          "Recall@5": 0.04082636497786522,
+          "NDCG@5": 0.027549037264027926,
+          "Recall@10": 0.0639896257210571,
+          "NDCG@10": 0.03508737546720765
+        },
+        "fusion": {
+          "Recall@5": 0.046237088047220855,
+          "NDCG@5": 0.030333205727846677,
+          "Recall@10": 0.07051826677994902,
+          "NDCG@10": 0.03808883993060531
+        }
+      }
+    },
+    "global": {
+      "n": 4747,
+      "metrics": {
+        "tiger": {
+          "Recall@5": 0.014535496102801769,
+          "NDCG@5": 0.009075201589477323,
+          "Recall@10": 0.020644617653254687,
+          "NDCG@10": 0.011044087572038437
+        },
+        "graph": {
+          "Recall@5": 0.018538024015167475,
+          "NDCG@5": 0.012872066770493929,
+          "Recall@10": 0.02949231093322098,
+          "NDCG@10": 0.016470001868669676
+        },
+        "fusion": {
+          "Recall@5": 0.020855277017063408,
+          "NDCG@5": 0.013591399822722977,
+          "Recall@10": 0.032020223298925635,
+          "NDCG@10": 0.017132040213278306
+        }
+      }
+    }
+  },
+  "video_games": {
+    "users": 24303,
+    "items": 10672,
+    "diagnostics": {
+      "with_title": 280,
+      "with_description": 8870,
+      "replaced": 8674,
+      "unique_before": 1035
+    }
+  },
+  "tiger_parameters": 4590976,
+  "beam_validation": {
+    "highest": {
+      "requests": 64,
+      "matmul_precision": "highest",
+      "strict_check_passed": true,
+      "exact_sequence_agreement": 1.0,
+      "max_normalized_score_error": 1.3113021850585938e-06
+    },
+    "high": {
+      "requests": 64,
+      "matmul_precision": "high",
+      "strict_check_passed": false,
+      "exact_sequence_agreement": 0.995312511920929,
+      "max_normalized_score_error": 0.00040775537490844727
+    }
+  },
+  "loopback": {
+    "requests": 128,
+    "warmup": 12,
+    "concurrency": 1,
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "identical_ordered_top10": 128,
+    "fixed": {
+      "batch_size": 1,
+      "batches": 128,
+      "p50_batch_ms": 23.864600000000003,
+      "p95_batch_ms": 25.70819,
+      "mean_batch_ms": 24.0811328125,
+      "requests_per_second": 41.523118596417575,
+      "trace_wall_seconds": 3.0826200999999855
+    },
+    "graph": {
+      "batch_size": 1,
+      "batches": 128,
+      "p50_batch_ms": 3.63905,
+      "p95_batch_ms": 4.261125,
+      "mean_batch_ms": 3.70689453125,
+      "requests_per_second": 269.66659517717756,
+      "trace_wall_seconds": 0.4746601999995619
+    },
+    "protocol": [
+      "First 128 of the same seeded Beauty validation replay, excluding checkpoint-selection users.",
+      "Client wall time includes JSON encode/decode, loopback HTTP, catalog encoding, inference, validation, and response.",
+      "Sequential warmed persistent connection. Excludes model load, graph capture, first connection setup and warmup.",
+      "One local run per mode, fixed order. Equal fixed input width 80, FP32 with TF32 allowed, beam30, top 10.",
+      "Each mode receives the identical histories. No fallbacks permitted. All benchmark servers close on exit."
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "Pre-outcome secondary deployment sensitivity, added after initial development calibration. Not used for fitting or model selection.",
+  "question": "If the item-graph snapshot is refreshed but the generator and gate remain fixed, does the routing policy transport to the new score distribution?",
+  "versions": [
+    "fixed",
+    "expanded"
+  ],
+  "preserve": [
+    "same eligible rows and earlier mapped items",
+    "2014 TIGER and fusion hyperparameters",
+    "prior gate supervised on old policy",
+    "2016 threshold and independent tie variates",
+    "status of original labels including OOVs"
+  ],
+  "change": "Refresh the graph using pre-2017 co-occurrence and support; compare fixed output catalog and union with pre-2017 items. Recompute first-stage features, then score the unchanged gate. Changing score scale may affect both threshold and ordering. An unsupported output candidate contributes zero in the generative list.",
+  "timing": "Evaluate both frozen snapshots on both later windows. Do not reuse late labels as fitting data.",
+  "estimate": "Learned minus expected random at exact half or at realized stream rate, and learned minus the same graph with no expert. Report call fractions, changes relative to the original decisions and original vs refreshed quality. Treat these comparisons as exploratory.",
+  "training_leakage": "Do not fit a new policy on pre-2017 labels under a graph that has already seen them."
+}

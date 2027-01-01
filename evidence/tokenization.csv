@@ -1,0 +1,5 @@
+category,setting,catalog_size,unique_triplets,active_first_stage,collision_rate
+beauty,initial,12101,10918,11,0.09776051565986277
+beauty,warm_start,12101,11880,256,0.018262953474919463
+games,original_text,10672,1030,256,0.9034857571214393
+games,description_fallback,10672,8192,256,0.23238380809595205

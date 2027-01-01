@@ -1,0 +1,30 @@
+{
+  "purpose": "Prospective new-category follow-up, designed after inspecting the first three domains. Excluded from the original locked estimates. No user links to other studies.",
+  "domain": "games",
+  "source": {"name":"Video_Games","n":231780,"rating_files":["Video_Games.csv"]},
+  "sha256": {
+    "reviews_Video_Games_5.json.gz": "035690169fa2bba30cd0ae0c3e7dbf7bc58efde65fc1742a9ce85986e283b09c",
+    "meta_Video_Games.json.gz": "b7bf4c724632874b931056e48957775822c6f0c9092f5bbf2d449694bec36180",
+    "Video_Games.csv": "c3fec1cce4ee67f0d51f8b53a7e294d8bbe6f75ca1d8732256e900b3c46606d8"
+  },
+  "rating_rows": 2565349,
+  "metadata_amendment": "Before any fourth-domain fitting, inspected metadata only. Just 280 of 10672 products had titles and only 1035 distinct input texts. Use description solely as missing-title fallback for the primary fourth-domain tokenizer. Retain the original no-fallback tokenizer and all 3 TIGER seeds as a matched ablation on the 2014 leave-one test. Same 2024 tokenizer seed and architecture except vocabulary expands automatically to fit suffixes. No use of review bodies, bids, sales rank, related products or post-cutoff interaction features.",
+  "old_study_sha256": "c28d2d2038008b3aa8183d14926d5973c9ed87a5f53f27f719fe23fd7763da78",
+  "main_manifest": "c78df632c77e5b9c253c754863da4866670ca14115b9acd93b3bd19faf6d9797",
+  "base": "Apply identical 2014 construction, histories, tokenizer seed, model selection and ranking code. All three seeds, both dropout values for each discriminative neural control, TIGER epochs 25,75,150 and selected. Original validation graph and fusion. Do not use games in any earlier aggregation.",
+  "windows": {
+    "fit": ["2017-01-01","2017-10-01"],
+    "cal": ["2017-10-01","2018-01-01"],
+    "final": ["2018-01-01","2018-10-01"]
+  },
+  "requests": "First eligible request per 2018-release reviewer per time interval, at least one strictly earlier mapped event. Exclude target-day histories. All unknown targets are failures. Keep the input and labels identical across snapshots and retain all requests. Deduplicate per reviewer/product/day. No look-ahead in filtering.",
+  "snapshots": "Old 2014 graph and 2018-release graph with expanded item universe through 2016, both fit before any router label. Use fixed 2014 graph hyperparameters and learned 2014 fusion weights throughout. New graph accepts the same old histories.",
+  "method": "blend",
+  "router": "Fixed 50-50 blend of the 7-leaf histogram gradient booster with a last-item mean shrunk by 50 observations, same candidate as prior routing.json. Fit twice per seed on the same fit requests and retriever with graph-specific pre-call inputs and target ranks. A separate shallow difficulty comparator. No algorithm or feature selection in this follow-up. On updated graph also apply the gate trained on old inputs and old labels. All policies use the actual serving graph features.",
+  "primary": "TIGER expert, 2018-01..09 unseen Video Games window. Incremental NDCG@10 of retrained vs transferred router using identical expanded pre-2017 graph, candidate fusion, inputs, and floor(n/2) calls. Positive means better allocation after re-learning. Compare to graph alone and exact matched random separately. No claims of training-free cross-platform generalization.",
+  "secondary": "SASRec expert, graph-only, full, original-gate on original graph, matched random, shallow difficulty, calibrated thresholds, 2014 leave-one all baselines, quarterly effects and gate-cold subgroup. Thresholds using cal median under the respective training snapshot; transferred rule is unchanged. Supplementary abstention: use no calls if half-priority has no positive validation gain on deployment snapshot. Use the training-snapshot threshold otherwise. No threshold refitting on final requests.",
+  "inference": "Paired user bootstrap of 5000, average the three seeds per reviewer before resampling. Fixed actions, no training uncertainty. Separate diagnostic by review days. Supplementary comparisons not multiplicity adjusted.",
+  "tie_seed": 82236,
+  "audit_seed": 87088,
+  "bootstrap_seed": 15021
+}

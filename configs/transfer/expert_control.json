@@ -1,0 +1,11 @@
+{
+  "status": "Secondary comparison specified before any test predictions. Does not alter the primary contrast.",
+  "question": "Does the gain at half the calls require the generative expert, or can a dense self-attention retriever serve as the second source?",
+  "policy": "Same graph, top-20 returns, validation users, 15 RRF candidates, epochs selected for the standalone SASRec, incremental-utility target, 22 pre-call signals, gate candidates, training dates, 2016 calibration and tie variates. The new expert is substituted before retraining its router. Both variants use exactly floor(0.5*n) calls at the main budget. No equivalence of FLOPs or latency is assumed.",
+  "endpoints": [
+    "graph+SASRec fusion versus graph+TIGER fusion",
+    "SASRec learned versus same-call expectation",
+    "TIGER learned versus SASRec learned"
+  ],
+  "timing": "Quality comparisons are at matched call counts. Supplementary validation replay measures both experts on the same sampled rows using their independently frozen thresholds. Compare each to its own unconditional fusion. Both use B1 CUDA Graphs with full-width right padding."
+}
